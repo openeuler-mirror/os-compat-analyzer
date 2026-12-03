@@ -1,6 +1,6 @@
 # Makefile for os-compat-analyzer
 
-.PHONY: all frontend build clean
+.PHONY: all frontend build rpm clean
 
 # 默认目标：构建前端并编译后端
 all: frontend build
@@ -13,6 +13,10 @@ frontend:
 # 后端编译：使用 embed 嵌入前端模板
 build:
 	go build -ldflags="-s -w" -o os-compat-analyzer .
+
+# RPM 打包：使用已生成的前端模板构建二进制与源码 RPM
+rpm:
+	./packaging/build-rpm.sh
 
 # 开发模式：运行前端开发服务器
 dev:
